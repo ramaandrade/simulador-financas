@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
 
@@ -59,12 +59,16 @@ import ModaPlanejamento from './pages/ModaPlanejamento';
 import ModaFinanciamento from './pages/ModaFinanciamento';
 import ModaInvestimentos from './pages/ModaInvestimentos';
 import ModaIndicadores from './pages/ModaIndicadores';
+import FinancasPessoais from './pages/FinancasPessoais';
+
+const AppRouter = import.meta.env.VITE_ROUTER_MODE === 'hash' ? HashRouter : BrowserRouter;
 
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <AppRouter>
         <Routes>
+          <Route path="/financas-pessoais" element={<FinancasPessoais />} />
           <Route path="/login" element={<Login />} />
           
           <Route path="/admin" element={
@@ -278,7 +282,7 @@ export default function App() {
           
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-      </BrowserRouter>
+      </AppRouter>
     </AuthProvider>
   );
 }

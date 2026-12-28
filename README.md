@@ -1,16 +1,43 @@
-# React + Vite
+# Simulador de finanças
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicativo de educação financeira pessoal com ferramentas para planejamento financeiro, investimentos e endividamentos.
 
-Currently, two official plugins are available:
+## Aplicativo desktop em Python
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+O programa desktop usa apenas a biblioteca padrão do Python, incluindo Tkinter:
 
-## React Compiler
+```bash
+python educacao_financeira.py
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+No Windows, também é possível gerar um executável `.exe` com PyInstaller:
 
-## Expanding the ESLint configuration
+```bash
+python -m pip install pyinstaller
+pyinstaller --onefile --windowed educacao_financeira.py
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+O executável será criado em `dist/educacao_financeira.exe`.
+
+Para executar os testes das calculadoras:
+
+```bash
+python -m unittest -v
+```
+
+## Aplicação web
+
+A aplicação web React existente continua disponível. Para executá-la em desenvolvimento:
+
+```bash
+npm install
+npm run dev
+```
+
+### Publicação no GitHub Pages
+
+O workflow `.github/workflows/deploy-pages.yml` publica a aplicação quando há alterações na branch `main`. No GitHub, habilite **Settings → Pages → Build and deployment → Source: GitHub Actions**. Após enviar as alterações para `main` e o workflow concluir, o simulador ficará disponível em:
+
+`https://ramaandrade.github.io/simulador-financas/#/financas-pessoais`
+
+As simulações do aplicativo são educativas e não constituem recomendação financeira nem garantia de resultados.
